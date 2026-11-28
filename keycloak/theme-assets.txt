@@ -1,6 +1,10 @@
-arena-login/login/theme.properties
+arena-academy/email/html/executeActions.ftl
+arena-academy/email/messages/messages_en.properties
+arena-academy/email/text/executeActions.ftl
+arena-academy/email/theme.properties
 arena-login/login/login.ftl
 arena-login/login/resources/css/arena-login-v3.css
+arena-login/login/theme.properties
 arena-login/login/info.ftl
 arena-login/login/messages/messages_en.properties
 arena-login/login/resources/fonts/Inter-variable.ttf

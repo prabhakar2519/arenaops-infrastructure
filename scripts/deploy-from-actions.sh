@@ -29,6 +29,6 @@ ssh "${ssh_options[@]}" "$remote" \
   "bash '$staging/scripts/prepare-vps.sh' '$ARENA_ENV'" || \
   ssh "${ssh_options[@]}" "$remote" "sudo -n bash '$staging/scripts/prepare-vps.sh' '$ARENA_ENV'"
 ssh "${ssh_options[@]}" "$remote" \
-  "set -eu; cp -a '$staging/docker' '$staging/keycloak' '$staging/scripts' '/opt/arenaops/$ARENA_ENV/'; rm -rf '$staging'"
+  "set -eu; bash '$staging/scripts/install-static-themes.sh' '$staging' '/opt/arenaops/$ARENA_ENV'; cp -a '$staging/docker' '$staging/keycloak' '$staging/scripts' '/opt/arenaops/$ARENA_ENV/'; rm -rf '$staging'"
 ssh "${ssh_options[@]}" "$remote" \
   "bash '/opt/arenaops/$ARENA_ENV/scripts/remote-apply.sh' '$ARENA_ENV'" < "$runtime_dir/runtime.env"
