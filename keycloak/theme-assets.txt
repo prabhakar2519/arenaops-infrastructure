@@ -1,3 +1,11 @@
 arena-login/login/theme.properties
 arena-login/login/login.ftl
 arena-login/login/resources/css/arena-login-v3.css
+arena-login/login/info.ftl
+arena-login/login/messages/messages_en.properties
+arena-login/login/resources/fonts/Inter-variable.ttf
+arena-login/login/resources/fonts/Inter-OFL.txt
+arena-login/login/resources/img/arena-mark.svg
+arena-login/login/template.ftl
+arena-login/login/brand.ftl
+arena-login/login/resources/img/arena-hero.svg
