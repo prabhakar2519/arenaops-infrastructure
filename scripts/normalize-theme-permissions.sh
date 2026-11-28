@@ -15,7 +15,7 @@ manifest="$root_dir/keycloak/theme-assets.txt"
 [[ -s "$manifest" ]] || { echo 'Static theme asset manifest is missing' >&2; exit 1; }
 while IFS= read -r file; do
   relative="${file#"$theme_root/"}"
-  grep -Fxq -- "$relative" "$manifest" || { echo 'Unlisted file in static theme tree; refusing permission changes' >&2; exit 1; }
+  grep -Fxq -- "$relative" "$manifest" || { printf 'Unlisted static theme asset: %s; refusing permission changes\n' "$relative" >&2; exit 1; }
 done < <(find "$theme_root" -type f -print)
 while IFS= read -r asset; do
   [[ "$asset" != /* && "$asset" != *..* && -f "$theme_root/$asset" ]] || { echo 'Invalid or missing listed theme asset' >&2; exit 1; }
