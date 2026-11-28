@@ -3,16 +3,17 @@
 <#import "buttons.ftl" as buttons>
 <#import "social-providers.ftl" as identityProviders>
 <#import "passkeys.ftl" as passkeys>
-<@layout.registrationLayout displayMessage=!messagesPerField.existsError('username','password') displayInfo=realm.password && realm.registrationAllowed && !registrationDisabled??; section>
+<@layout.registrationLayout displayMessage=!messagesPerField.existsError('username','password') displayInfo=false; section>
 <!-- template: login.ftl -->
 
     <#if section = "header">
-        ${msg("loginAccountTitle")}
+        ${msg("arenaWelcomeTitle")}
     <#elseif section = "form">
+        <p class="arena-login-description" id="arena-login-description">${msg("arenaSignInDescription")}</p>
         <div id="kc-form">
           <div id="kc-form-wrapper">
             <#if realm.password>
-                <form id="kc-form-login" class="${properties.kcFormClass!}" onsubmit="login.disabled = true; return true;" action="${url.loginAction}" method="post" novalidate="novalidate">
+                <form id="kc-form-login" aria-describedby="arena-login-description" class="${properties.kcFormClass!}" onsubmit="login.disabled = true; return true;" action="${url.loginAction}" method="post" novalidate="novalidate">
                     <#if !usernameHidden??>
                         <#assign label>
                             <#if !realm.loginWithEmailAllowed>${msg("username")}<#elseif !realm.registrationEmailAsUsername>${msg("usernameOrEmail")}<#else>${msg("email")}</#if>
@@ -34,7 +35,8 @@
                     <input type="hidden" id="id-hidden-input" name="credentialId" <#if auth.selectedCredential?has_content>value="${auth.selectedCredential}"</#if>/>
                     <@buttons.loginButton />
                     <div class="arena-login-links">
-                        <a class="pf-v5-c-button pf-m-primary pf-m-block arena-home-button" href="${(client.baseUrl!'')?has_content?then(client.baseUrl, '/')}" aria-label="Back to home page">Back to Home</a>
+                        <a class="arena-home-link" href="${(client.baseUrl!'')?has_content?then(client.baseUrl, '/')}">
+                            <span aria-hidden="true">←</span> ${msg("arenaBackToHome")}</a>
                     </div>
                 </form>
             </#if>
@@ -44,14 +46,6 @@
     <#elseif section = "socialProviders" >
         <#if realm.password && social.providers?? && social.providers?has_content>
             <@identityProviders.show social=social/>
-        </#if>
-    <#elseif section = "info" >
-        <#if realm.password && realm.registrationAllowed && !registrationDisabled??>
-            <div id="kc-registration-container">
-                <div id="kc-registration">
-                    <span>${msg("noAccount")} <a href="${url.registrationUrl}">${msg("doRegister")}</a></span>
-                </div>
-            </div>
         </#if>
     </#if>
 
