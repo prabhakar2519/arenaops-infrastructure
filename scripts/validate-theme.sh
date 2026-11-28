@@ -34,6 +34,6 @@ docker run --rm --network none --entrypoint sh \
     id
     test -r /opt/keycloak/themes/arena-login/login/theme.properties
     test -r /opt/keycloak/themes/arena-login/login/login.ftl
-    test -r /opt/keycloak/themes/arena-login/login/resources/css/arena-login-v3.css
+    test -r /opt/keycloak/themes/arena-login/login/resources/css/arena-login-3635b93c148c.css
     echo "Static theme assets readable by the Keycloak runtime user"
   '
