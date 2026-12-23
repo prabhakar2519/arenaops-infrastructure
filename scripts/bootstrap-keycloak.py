@@ -95,16 +95,17 @@ def bootstrap(template_path):
                 raise RuntimeError('Required client missing: ' + name)
             return exact[0]['id']
 
-        # Existing realms must also retain the built-in realm-role access-token mapper.
+        # Preserve roles and the Keycloak 26 access-token subject for existing realms.
+        _, all_scopes = request(admin + '/client-scopes')
         for name in ('arena-ui', 'arena-bff'):
             identifier = client_id(name)
             _, scopes = request(admin + '/clients/' + identifier + '/default-client-scopes')
-            if not any(scope.get('name') == 'roles' for scope in scopes):
-                _, all_scopes = request(admin + '/client-scopes')
-                role_scopes = [scope for scope in all_scopes if scope.get('name') == 'roles']
-                if len(role_scopes) != 1:
-                    raise RuntimeError('Built-in roles client scope is missing')
-                request(admin + '/clients/' + identifier + '/default-client-scopes/' + role_scopes[0]['id'], 'PUT')
+            for required in ('roles', 'basic'):
+                if not any(scope.get('name') == required for scope in scopes):
+                    matches = [scope for scope in all_scopes if scope.get('name') == required]
+                    if len(matches) != 1:
+                        raise RuntimeError('Built-in ' + required + ' client scope is missing')
+                    request(admin + '/clients/' + identifier + '/default-client-scopes/' + matches[0]['id'], 'PUT')
 
         bff = client_id('arena-bff')
         management = client_id('realm-management')

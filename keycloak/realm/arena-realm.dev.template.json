@@ -39,6 +39,7 @@
       "directAccessGrantsEnabled": false,
       "fullScopeAllowed": true,
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "acr",
         "profile",
@@ -57,7 +58,11 @@
         "http://localhost:4200/login/callback",
         "http://localhost:4201/login/callback",
         "http://127.0.0.1:4200/login/callback",
-        "http://127.0.0.1:4201/login/callback"
+        "http://127.0.0.1:4201/login/callback",
+        "http://localhost:4200/login",
+        "http://localhost:4201/login",
+        "http://127.0.0.1:4200/login",
+        "http://127.0.0.1:4201/login"
       ],
       "webOrigins": [
         "http://localhost:4200",
@@ -73,6 +78,7 @@
       "baseUrl": "http://localhost:4200",
       "fullScopeAllowed": true,
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "acr",
         "profile",

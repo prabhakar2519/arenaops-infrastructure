@@ -31,6 +31,8 @@ class InfrastructureTests(unittest.TestCase):
                 self.assertEqual(values['KC_REALM'], realm)
                 self.assertEqual(values['ARENAOPS_TARGET'], '/opt/arenaops/' + environment)
                 env = dict(os.environ, **values)
+                if environment == 'dev':
+                    env.update(BREVO_SMTP_USERNAME='validation', BREVO_SMTP_PASSWORD='validation', ARENAOPS_MAIL_FROM='noreply@example.test')
                 command = ['docker', 'compose', '--env-file', '/dev/null', '-p', values['COMPOSE_PROJECT_NAME'],
                            '-f', str(ROOT / 'docker/docker-compose.infra.yaml')]
                 if environment == 'dev':
@@ -49,6 +51,14 @@ class InfrastructureTests(unittest.TestCase):
                 if environment != 'dev':
                     self.assertNotIn('ports', services['postgres'])
                 self.assertEqual(set(services), {'postgres', 'keycloak'})
+                provider_mounts=[v for v in services['keycloak'].get('volumes',[]) if v['target']=='/opt/keycloak/providers/academy-keycloak-provider.jar']
+                if environment == 'dev':
+                    self.assertEqual(services['keycloak']['environment']['ARENA_ACADEMY_REALM'], 'arena-dev')
+                    self.assertEqual(len(provider_mounts),1)
+                    self.assertFalse(provider_mounts[0]['bind']['create_host_path'])
+                else:
+                    self.assertFalse(provider_mounts)
+                    self.assertNotIn('ARENA_ACADEMY_REALM',services['keycloak']['environment'])
                 for name, service in services.items():
                     self.assertEqual(service['container_name'], environment + '-' + name)
                     self.assertEqual(set(service['networks']), {'arenaops'})
@@ -108,6 +118,8 @@ class InfrastructureTests(unittest.TestCase):
             self.assertEqual({role['name'] for role in data['roles']['realm']}, {'ADMIN','OWNER','COACH','STAFF'})
             clients = {c['clientId']: c for c in data['clients']}
             self.assertNotIn('secret', clients['arena-bff'])
+            for client in clients.values():
+                self.assertIn('basic', client['defaultClientScopes'])
             self.assertEqual(clients['arena-ui']['attributes']['pkce.code.challenge.method'], 'S256')
             if environment != 'dev':
                 self.assertEqual(clients['arena-ui']['webOrigins'], ['https://' + domain])
@@ -162,7 +174,7 @@ class InfrastructureTests(unittest.TestCase):
                 if path.endswith('/.well-known/openid-configuration'): self.reply(200, {})
                 elif path == f'/auth/admin/realms/{realm}': self.reply(200 if state['exists'] else 404, {})
                 elif path.endswith('/default-client-scopes'): self.reply(200, state['client_scopes'].get(path.split('/clients/')[1].split('/')[0], []))
-                elif path.endswith('/client-scopes'): self.reply(200, [{'id': 'roles-scope', 'name': 'roles'}])
+                elif path.endswith('/client-scopes'): self.reply(200, [{'id': 'roles-scope', 'name': 'roles'}, {'id': 'basic-scope', 'name': 'basic'}])
                 elif '/roles/' in path:
                     role = state['app_roles'].get(path.split('/')[-1]); self.reply(200 if role else 404, role)
                 elif '/users?' in path: self.reply(200, [state['user']] if state['user'] else [])
@@ -174,9 +186,10 @@ class InfrastructureTests(unittest.TestCase):
                 elif '/role-mappings/' in path: self.reply(200, state['assigned'])
                 else: self.reply(500)
             def do_PUT(self):
-                if '/default-client-scopes/roles-scope' in self.path:
+                if '/default-client-scopes/' in self.path:
                     client = self.path.split('/clients/')[1].split('/')[0]
-                    state['client_scopes'][client] = [{'id': 'roles-scope', 'name': 'roles'}]
+                    scope_id = self.path.rsplit('/', 1)[-1]
+                    state['client_scopes'].setdefault(client, []).append({'id': scope_id, 'name': scope_id.removesuffix('-scope')})
                     state['scope_posts'] += 1; self.reply(204)
                 else: self.reply(500)
             def do_POST(self):
@@ -216,7 +229,9 @@ class InfrastructureTests(unittest.TestCase):
 
             self.assertEqual(set(state['app_roles']), {'ADMIN', 'OWNER', 'COACH', 'STAFF'})
             self.assertEqual(state['user_posts'], 1)
-            self.assertEqual(state['scope_posts'], 2)
+            self.assertEqual(state['scope_posts'], 4)
+            for scopes in state['client_scopes'].values():
+                self.assertEqual({scope['name'] for scope in scopes}, {'roles', 'basic'})
             self.assertEqual(state['user']['username'], 'human-admin')
             self.assertTrue(state['user']['credentials'][0]['temporary'])
             self.assertEqual(state['user']['requiredActions'], ['custom-preserved-action'])

@@ -3,7 +3,7 @@ arena-academy/email/messages/messages_en.properties
 arena-academy/email/text/executeActions.ftl
 arena-academy/email/theme.properties
 arena-login/login/login.ftl
-arena-login/login/resources/css/arena-login-3635b93c148c.css
+arena-login/login/resources/css/arena-login-84634d956a53.css
 arena-login/login/theme.properties
 arena-login/login/info.ftl
 arena-login/login/messages/messages_en.properties
@@ -13,3 +13,6 @@ arena-login/login/resources/img/arena-mark.svg
 arena-login/login/template.ftl
 arena-login/login/brand.ftl
 arena-login/login/resources/img/arena-hero.svg
+arena-login/login/logout-confirm.ftl
+arena-login/login/resources/fonts/BarlowCondensed-SemiBold.ttf
+arena-login/login/resources/fonts/BarlowCondensed-OFL.txt

@@ -218,3 +218,9 @@ After master-admin authentication and realm/client/service-account setup, bootst
 Normal lifecycle operations create customers, owners, coaches, staff and additional administrators; this bootstrap creates none of those users. A fresh disposable SIT database rebuild can reproduce the realm, clients, roles and initial admin. Do not delete a persistent volume to reset an admin password; use private Keycloak password administration instead. First login requires a new password, plus TOTP setup in PROD. No username/password is exported in realm templates; no production deployment was performed for this change.
 
 Private CLI/API administration remains available through SSH/loopback. The previously identified browser master-realm hostname/iframe conflict is separate and remains unresolved by this initial-user bootstrap; public admin/master routes stay blocked.
+
+## Development academy Keycloak startup
+
+Run `python3 scripts/start-dev-keycloak.py` with local `dev-postgres` already running. It builds the provider from the sibling `arenops` checkout and recreates only development Keycloak, preserving the existing local Compose project/network. Set `ARENAOPS_APPLICATION_ROOT` to an absolute path if the app checkout is elsewhere.
+
+The dev Compose override mounts the provider JAR and the provider automatically registers/enables `ARENA_STAFF_SETUP` in `arena-dev` on startup and realm creation, with Default action OFF. It also applies the ArenaOps email theme and the existing `BREVO_SMTP_*` / `ARENAOPS_MAIL_FROM` values from the ignored infrastructure `.env`. Registration requires no manual Admin Console step. Always include `docker-compose.dev.yaml` when recreating dev Keycloak. SIT/production do not receive this provider automatically.

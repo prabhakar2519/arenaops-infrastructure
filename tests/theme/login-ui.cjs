@@ -46,7 +46,7 @@ const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg'
   const hero=await page.locator('#kc-header').boundingBox(),panel=await page.locator('.pf-v5-c-login__main').boundingBox();
   if(width>900){assert(hero.x+hero.width<=panel.x,'Desktop must use two separate columns');assert(panel.x>width/2,'Panel must float on the right');}
   else assert(hero.y+hero.height<=panel.y,'Mobile hero must stack above panel');
-  assert.equal(await page.locator('.pf-v5-c-login').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(248, 250, 252)');
+  assert.equal(await page.locator('.pf-v5-c-login').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 29, 39)');
   await expect(page.locator('.arena-sports-art')).toHaveAttribute('aria-hidden','true');
   assert(await page.locator('#kc-header').evaluate(el=>{
    const text=Array.from(el.querySelectorAll('.arena-hero-copy>*')).filter(n=>n.getClientRects().length).map(n=>n.getBoundingClientRect());

@@ -7,17 +7,28 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../fonts/BarlowCondensed-SemiBold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+/* Palette mirrors arena-ui _design-tokens.scss (fusion stadium + action amber). */
 :root {
-  --arena-primary: #087f65;
-  --arena-primary-hover: #066750;
-  --arena-link: #087f65;
-  --arena-page: #f8fafc;
+  --arena-primary: #ff9140;
+  --arena-primary-hover: #ffaa6b;
+  --arena-on-primary: #142b3a;
+  --arena-link: #1f6f99;
+  --arena-page: #101d27;
+  --arena-stadium: #142b3a;
+  --arena-stadium-line: #37515f;
   --arena-card: #ffffff;
-  --arena-text: #182c27;
-  --arena-muted: #566b64;
-  --arena-border: #81958e;
-  --arena-card-border: #dce6e2;
-  --arena-focus: #087f65;
+  --arena-text: #16313f;
+  --arena-muted: #526473;
+  --arena-border: #7f909c;
+  --arena-card-border: #dce6e9;
+  --arena-focus: #237baa;
   --arena-danger: #b42318;
   --arena-shadow: 0 12px 40px rgb(16 48 38 / 8%);
 }
@@ -31,10 +42,10 @@ html, body, .login-pf body {
 }
 :root {
   --arena-radius: 22px;
-  --arena-card-border: #e2ebe6;
-  --arena-shadow: 0 24px 80px rgb(0 22 16 / 24%);
-  --arena-hero-ink: #182c27;
-  --arena-hero-muted: #566b64;
+  --arena-shadow: 0 28px 90px rgb(0 0 0 / 45%);
+  --arena-hero-ink: #f8fafc;
+  --arena-hero-muted: #c6d5df;
+  --arena-font-sport: 'Barlow Condensed', Inter, system-ui, sans-serif;
 }
 .pf-v5-c-login {
   position: relative;
@@ -42,7 +53,11 @@ html, body, .login-pf body {
   min-height: 100vh;
   min-height: 100dvh;
   padding: 40px clamp(24px, 4.5vw, 80px);
-  background: var(--arena-page);
+  background:
+    radial-gradient(60% 55% at 12% 8%, rgb(35 123 170 / 22%), transparent 70%),
+    radial-gradient(45% 45% at 88% 92%, rgb(255 145 64 / 14%), transparent 70%),
+    var(--arena-page);
+  border-top: 3px solid var(--arena-primary);
 }
 .pf-v5-c-login__container {
   position: relative;
@@ -76,22 +91,25 @@ html, body, .login-pf body {
 }
 /* One reusable SVG symbol sheet, with a quiet row above and below the copy. */
 .arena-sports-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.arena-sport { position: absolute; width: 76px; height: 76px; }
-.arena-sport--cricket { top: 14%; left: 4%; transform: rotate(-12deg); }
+.arena-sport { position: absolute; width: clamp(52px, 8vh, 92px); height: clamp(52px, 8vh, 92px); filter: drop-shadow(0 10px 22px rgb(0 0 0 / 45%)) drop-shadow(0 0 14px rgb(131 203 221 / 18%)); animation: arena-float 7s ease-in-out infinite; }
+.arena-sport--badminton, .arena-sport--tennis { animation-delay: -2.3s; }
+.arena-sport--cricket, .arena-sport--basketball { animation-delay: -4.6s; }
+@keyframes arena-float { 50% { translate: 0 -8px; } }
+.arena-sport--cricket { top: 12%; left: 4%; transform: rotate(-12deg); }
 .arena-sport--badminton { top: 10%; left: 43%; transform: rotate(8deg); }
 .arena-sport--snooker { top: 13%; right: 3%; transform: rotate(10deg); }
-.arena-sport--football { bottom: 13%; left: 3%; transform: rotate(-8deg); }
-.arena-sport--basketball { bottom: 8%; left: 42%; transform: rotate(12deg); }
-.arena-sport--tennis { bottom: 14%; right: 4%; transform: rotate(-14deg); }
+.arena-sport--football { bottom: 6%; left: 26%; transform: rotate(-8deg); }
+.arena-sport--basketball { bottom: 10%; left: 50%; transform: rotate(12deg); }
+.arena-sport--tennis { bottom: 7%; right: 4%; transform: rotate(-14deg); }
 .arena-hero-brand { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 650; letter-spacing: -.6px; }
 .arena-hero-brand img { border-radius: 10px; }
 .arena-hero-copy { padding-block: 32px; max-width: 660px; }
-.arena-hero-eyebrow { margin: 0 0 22px; color: #61776e; font-size: 11px; font-weight: 650; letter-spacing: 2px; line-height: 1.6; }
-#arena-hero-heading { margin: 0; color: var(--arena-hero-ink); font: 600 clamp(40px, 4.2vw, 60px)/1.06 Inter, system-ui, sans-serif; letter-spacing: -2.6px; text-wrap: balance; }
+.arena-hero-eyebrow { margin: 0 0 22px; color: var(--arena-primary); font-size: 11px; font-weight: 650; letter-spacing: 2px; line-height: 1.6; }
+#arena-hero-heading { margin: 0; color: var(--arena-hero-ink); font: 600 clamp(48px, 5.4vw, 80px)/1 var(--arena-font-sport); letter-spacing: -1.2px; text-wrap: balance; }
 .arena-hero-subtitle { max-width: 470px; margin: 26px 0 0; color: var(--arena-hero-muted); font-size: 17px; line-height: 1.75; }
-.arena-hero-features { display: flex; flex-wrap: wrap; gap: 12px 20px; list-style: none; padding: 0; margin: 32px 0 0; font-size: 12px; color: #566b64; }
+.arena-hero-features { display: flex; flex-wrap: wrap; gap: 12px 20px; list-style: none; padding: 0; margin: 32px 0 0; font-size: 13px; color: var(--arena-hero-muted); }
 .arena-hero-features li { display: flex; align-items: center; gap: 7px; }
-.arena-hero-features li>span { color: #61776e; font-size: 20px; }
+.arena-hero-features li>span { color: var(--arena-primary); font-size: 20px; }
 .arena-hero-tagline { margin: 0; color: var(--arena-hero-muted); font-size: 13px; letter-spacing: .2px; }
 .pf-v5-c-login__main {
   grid-area: main;
@@ -190,7 +208,7 @@ div.pf-v5-c-login__main-header { padding: 32px 32px 0; border-top: 0; grid-templ
   width: 100%;
   min-height: 46px;
   padding: 12px 16px;
-  color: #fff;
+  color: var(--arena-on-primary);
   background: var(--arena-primary);
   border: 0;
   border-radius: 8px;
@@ -224,26 +242,26 @@ a:focus-visible, button:focus-visible, input[type=submit]:focus-visible, select:
 #kc-info-wrapper { padding: 16px 28px; }
 #kc-info-message ul { padding-inline-start: 20px; line-height: 1.7; }
 @media(min-width: 901px) and (max-width: 1200px) {
-  .arena-sport { width: 52px; height: 52px; }
+  .arena-sport { width: 64px; height: 64px; }
   .arena-sport--cricket, .arena-sport--badminton, .arena-sport--snooker { top: 6%; }
   .arena-sport--football, .arena-sport--basketball, .arena-sport--tennis { bottom: 6%; }
 }
 @media(max-width: 900px) {
   .pf-v5-c-login { padding: 28px 20px 36px; }
   .arena-sports-art { position: static; z-index: auto; display: flex; gap: 10px; margin-top: 12px; order: 1; }
-  .arena-sport { position: static; display: block; flex: 0 0 32px; width: 32px; height: 32px; transform: none; opacity: .85; }
+  .arena-sport { position: static; display: block; flex: 0 0 40px; width: 40px; height: 40px; transform: none; animation: none; filter: drop-shadow(0 4px 8px rgb(0 0 0 / 40%)); }
   .pf-v5-c-login__container { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'main'; align-content: start; gap: 24px; min-height: calc(100dvh - 64px); max-width: 520px; }
   #kc-header.arena-hero { gap: 0; padding: 0 4px; }
   .arena-hero-brand, .arena-hero-eyebrow, .arena-hero-features, .arena-hero-tagline { display: none; }
   .arena-hero-copy { padding: 0; }
-  #arena-hero-heading { font-size: 34px; line-height: 1.12; letter-spacing: -1px; }
+  #arena-hero-heading { font-size: 42px; line-height: 1.04; letter-spacing: -.6px; }
   .arena-hero-subtitle { font-size: 14px; line-height: 1.6; margin-top: 12px; }
 }
 @media(max-width: 480px) {
   .pf-v5-c-login { padding: 24px 12px; }
   .pf-v5-c-login__container { gap: 20px; min-height: calc(100dvh - 48px); }
   #kc-header.arena-hero { padding-inline: 8px; }
-  #arena-hero-heading { font-size: 29px; }
+  #arena-hero-heading { font-size: 36px; }
   div.pf-v5-c-login__main-header { padding: 24px 20px 0; }
   .pf-v5-c-login__main-body { padding: 18px 20px 20px; }
   .arena-brand { margin-bottom: 20px; }
@@ -254,6 +272,16 @@ a:focus-visible, button:focus-visible, input[type=submit]:focus-visible, select:
   .pf-v5-c-login { padding-block: 24px; }
   .pf-v5-c-login__container { min-height: calc(100dvh - 48px); }
   .arena-hero-copy { padding-block: 12px; }
-  #arena-hero-heading { font-size: 42px; }
+  #arena-hero-heading { font-size: 52px; }
 }
-@media(prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media(prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .arena-sport { animation: none; } }
+
+/* Logout navigation stays in the header, outside the confirmation form. */
+.arena-header-navigation { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.arena-header-home { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--arena-hero-ink); border-radius: 8px; background: transparent; color: var(--arena-hero-ink); font-size: 14px; font-weight: 600; text-decoration: none; flex-shrink: 0; }
+.arena-header-home:hover { color: var(--arena-primary); border-color: currentColor; text-decoration: none; }
+.arena-header-home:focus-visible { outline: 3px solid var(--arena-primary); outline-offset: 3px; }
+@media(max-width: 900px) {
+  .arena-header-navigation { margin-bottom: 24px; }
+  .arena-header-navigation .arena-hero-brand { display: flex; font-size: 21px; }
+}
