@@ -39,6 +39,7 @@
       "directAccessGrantsEnabled": false,
       "fullScopeAllowed": true,
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "acr",
         "profile",
@@ -67,6 +68,7 @@
       "baseUrl": "https://arenaops.in",
       "fullScopeAllowed": true,
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "acr",
         "profile",

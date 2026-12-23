@@ -2,3 +2,19 @@ services:
   postgres:
     ports:
       - "127.0.0.1:5432:5432"
+  keycloak:
+    environment:
+      ARENA_ACADEMY_REALM: ${KC_REALM:?KC_REALM is required}
+      ARENA_ACADEMY_EMAIL_THEME: arena-academy
+      ARENA_ACADEMY_SMTP_HOST: ${BREVO_SMTP_HOST:-smtp-relay.brevo.com}
+      ARENA_ACADEMY_SMTP_PORT: ${BREVO_SMTP_PORT:-587}
+      ARENA_ACADEMY_SMTP_USERNAME: ${BREVO_SMTP_USERNAME:?BREVO_SMTP_USERNAME is required}
+      ARENA_ACADEMY_SMTP_PASSWORD: ${BREVO_SMTP_PASSWORD:?BREVO_SMTP_PASSWORD is required}
+      ARENA_ACADEMY_SMTP_FROM: ${ARENAOPS_MAIL_FROM:?ARENAOPS_MAIL_FROM is required}
+    volumes:
+      - type: bind
+        source: ${ARENAOPS_APPLICATION_ROOT:-../../arenops}/keycloak/academy-provider/target/academy-keycloak-provider-1.0.0.jar
+        target: /opt/keycloak/providers/academy-keycloak-provider.jar
+        read_only: true
+        bind:
+          create_host_path: false

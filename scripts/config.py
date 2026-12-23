@@ -12,6 +12,8 @@ import sys
 REQUIRED = ('ARENA_DB_NAME', 'ARENA_DB_USERNAME', 'ARENA_DB_PASSWORD',
             'KC_ADMIN_USERNAME', 'KC_ADMIN_PASSWORD', 'KC_BFF_CLIENT_SECRET',
             'INITIAL_ADMIN_USERNAME', 'INITIAL_ADMIN_EMAIL', 'INITIAL_ADMIN_PASSWORD')
+DEV_MAIL_KEYS = {"BREVO_SMTP_HOST", "BREVO_SMTP_PORT", "BREVO_SMTP_USERNAME", "BREVO_SMTP_PASSWORD", "ARENAOPS_MAIL_FROM"}
+
 class ConfigError(ValueError):
     pass
 
@@ -46,6 +48,8 @@ def load_config(filename):
             raise ConfigError('Duplicate env key: ' + key)
         values[key] = value
     allowed = set(REQUIRED) | {'ARENA_ENV', 'CADDY_BIND_IP'}
+    if values.get('ARENA_ENV') == 'dev':
+        allowed |= DEV_MAIL_KEYS
     if set(values) - allowed:
         raise ConfigError('Unknown env keys: ' + ', '.join(sorted(set(values) - allowed)))
     environment = values.get('ARENA_ENV')

@@ -17,6 +17,10 @@ fi
 if [[ "$ARENA_ENV" != dev ]]; then
   "$root_dir/scripts/ensure-networks.sh" edge
 fi
+if [[ "$ARENA_ENV" == dev ]]; then
+  application_root="${ARENAOPS_APPLICATION_ROOT:-$root_dir/../arenops}"
+  mvn --batch-mode -f "$application_root/keycloak/academy-provider/pom.xml" package
+fi
 compose config --quiet
 # Validate proxy before making infrastructure changes. No ports are published by run.
 if [[ "$ARENA_ENV" != dev ]]; then

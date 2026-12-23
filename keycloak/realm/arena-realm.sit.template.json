@@ -39,6 +39,7 @@
       "directAccessGrantsEnabled": false,
       "fullScopeAllowed": true,
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "acr",
         "profile",
@@ -54,19 +55,21 @@
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
       "redirectUris": [
-        "https://sit.arenaops.in/login/callback"
+        "https://sit.arenaops.in/login/callback",
+        "in.arenaops.app://auth/login/callback"
       ],
       "webOrigins": [
         "https://sit.arenaops.in"
       ],
       "attributes": {
-        "post.logout.redirect.uris": "https://sit.arenaops.in/",
+        "post.logout.redirect.uris": "https://sit.arenaops.in/##in.arenaops.app://auth/logout",
         "pkce.code.challenge.method": "S256"
       },
       "rootUrl": "https://sit.arenaops.in",
       "baseUrl": "https://sit.arenaops.in",
       "fullScopeAllowed": true,
       "defaultClientScopes": [
+        "basic",
         "web-origins",
         "acr",
         "profile",
